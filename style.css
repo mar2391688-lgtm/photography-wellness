@@ -107,3 +107,42 @@ footer {
 }
 
 
+/* Interactive Gallery Styles */
+
+.gallery img {
+    cursor: zoom-in;
+    transition: opacity 0.3s ease;
+}
+
+.gallery img:hover {
+    opacity: 0.85;
+}
+
+/* Lightbox Styles */
+
+#lightbox {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: hidden;
+    cursor: zoom-out;
+}
+
+#lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+#lightbox img {
+    display: block;
+    max-width: 90vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+
+
+
