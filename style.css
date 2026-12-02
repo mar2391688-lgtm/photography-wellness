@@ -1,5 +1,13 @@
 @charset "utf-8";
 
+/*
+    CIS133 Final Project
+    Appreciating Everyday Surroundings
+    Author: Marco Martinez
+    Date: 12/01/2026
+    Filename: style.css
+*/
+
 /* General Page Styles */
 
 body {
@@ -106,7 +114,6 @@ footer {
     }
 }
 
-
 /* Interactive Gallery Styles */
 
 .gallery img {
@@ -142,7 +149,6 @@ footer {
     height: auto;
     object-fit: contain;
 }
-
 
 
 
