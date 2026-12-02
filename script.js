@@ -1,4 +1,3 @@
-
 "use strict";
 
 /*
@@ -15,20 +14,46 @@ const photos = document.querySelectorAll(".gallery img");
 // Create the lightbox
 const lightbox = document.createElement("dialog");
 lightbox.id = "lightbox";
+lightbox.setAttribute("aria-label", "Enlarged photograph");
 document.body.appendChild(lightbox);
 
-// Add a click event to each photograph
+// Remember the selected photograph
+let selectedPhoto = null;
+
+// Function to open a photograph
+function openLightbox(photo) {
+
+    selectedPhoto = photo;
+
+    const largeImage = document.createElement("img");
+
+    largeImage.src = photo.src;
+    largeImage.alt = photo.alt;
+
+    lightbox.replaceChildren(largeImage);
+    lightbox.showModal();
+}
+
+// Add mouse and keyboard events
 photos.forEach(function(photo) {
 
+    photo.setAttribute("tabindex", "0");
+    photo.setAttribute("role", "button");
+    photo.setAttribute("aria-haspopup", "dialog");
+    photo.setAttribute("aria-label", "Enlarge: " + photo.alt);
+
+    // Open with a mouse click
     photo.addEventListener("click", function() {
+        openLightbox(photo);
+    });
 
-        const largeImage = document.createElement("img");
+    // Open with Enter or Space
+    photo.addEventListener("keydown", function(event) {
 
-        largeImage.src = photo.src;
-        largeImage.alt = photo.alt;
-
-        lightbox.replaceChildren(largeImage);
-        lightbox.showModal();
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox(photo);
+        }
 
     });
 
@@ -37,4 +62,13 @@ photos.forEach(function(photo) {
 // Close the lightbox when clicked
 lightbox.addEventListener("click", function() {
     lightbox.close();
+});
+
+// Return keyboard focus to the selected photograph
+lightbox.addEventListener("close", function() {
+
+    if (selectedPhoto !== null) {
+        selectedPhoto.focus();
+    }
+
 });
