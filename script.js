@@ -1,161 +1,73 @@
-
-@charset "utf-8";
+"use strict";
 
 /*
     CIS133 Final Project
     Appreciating Everyday Surroundings
     Author: Marco Martinez
     Date: 12/01/2026
-    Filename: style.css
+    Filename: script.js
 */
 
-/* General Page Styles */
+// Select all gallery photographs
+const photos = document.querySelectorAll(".gallery img");
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #fafafa;
-    color: #333333;
-    line-height: 1.6;
-}
+// Create the lightbox
+const lightbox = document.createElement("dialog");
+lightbox.id = "lightbox";
+lightbox.setAttribute("aria-label", "Enlarged photograph");
+document.body.appendChild(lightbox);
 
-/* Header Styles */
+// Create the enlarged image
+const largeImage = document.createElement("img");
+lightbox.appendChild(largeImage);
 
-header {
-    background-color: white;
-    text-align: center;
-    padding: 25px;
-}
+// Remember the selected photograph
+let selectedPhoto = null;
 
-/* Navigation Styles */
+// Open the lightbox
+function openLightbox(photo) {
+    selectedPhoto = photo;
 
-nav ul {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-}
+    largeImage.src = photo.src;
+    largeImage.alt = photo.alt;
 
-nav a {
-    text-decoration: none;
-    color: #333333;
-}
-
-nav a:hover {
-    color: #666666;
-    text-decoration: underline;
-}
-
-/* Main Content Styles */
-
-main {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
-}
-
-/* Photograph Styles */
-
-figure {
-    margin: 0;
-    text-align: center;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-figcaption {
-    color: #666666;
-    font-style: italic;
-    padding: 10px;
-}
-
-/* Section Styles */
-
-section {
-    padding: 20px 0;
-}
-
-/* Footer Styles */
-
-footer {
-    background-color: #eeeeee;
-    text-align: center;
-    padding: 20px;
-    font-size: 0.9em;
-}
-
-/* Photography Gallery Styles */
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.gallery figure {
-    margin: 0;
-}
-
-.gallery img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* Mobile Layout */
-
-@media screen and (max-width: 600px) {
-    .gallery {
-        grid-template-columns: 1fr;
+    if (!lightbox.open) {
+        lightbox.showModal();
     }
 }
 
-/* Interactive Gallery Styles */
+// Add mouse and keyboard controls
+photos.forEach(function(photo) {
 
-.gallery img {
-    cursor: zoom-in;
-    transition: opacity 0.3s ease;
-}
+    photo.setAttribute("tabindex", "0");
+    photo.setAttribute("role", "button");
+    photo.setAttribute("aria-haspopup", "dialog");
+    photo.setAttribute("aria-label", "Enlarge: " + photo.alt);
 
-.gallery img:hover {
-    opacity: 0.85;
-}
+    // Open photograph when clicked
+    photo.addEventListener("click", function() {
+        openLightbox(photo);
+    });
 
-/* Lightbox Styles */
+    // Open photograph with Enter or Space
+    photo.addEventListener("keydown", function(event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox(photo);
+        }
+    });
 
-#lightbox {
-    border: none;
-    background-color: transparent;
-    padding: 0;
-    max-width: 90vw;
-    max-height: 90vh;
-    overflow: hidden;
-    cursor: zoom-out;
-}
+});
 
-#lightbox::backdrop {
-    background-color: rgba(0, 0, 0, 0.9);
-}
+// Close the lightbox when clicked
+lightbox.addEventListener("click", function() {
+    lightbox.close();
+});
 
-#lightbox img {
-    display: block;
-    max-width: 90vw;
-    max-height: 85vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-}
-
-/* Keyboard Accessibility Styles */
-
-.gallery img:focus-visible {
-    outline: 3px solid #336699;
-    outline-offset: 4px;
-}
-
+// Return focus to the original photograph
+lightbox.addEventListener("close", function() {
+    if (selectedPhoto !== null) {
+        selectedPhoto.focus();
+    }
+});
 
