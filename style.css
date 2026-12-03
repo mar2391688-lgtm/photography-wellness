@@ -157,4 +157,9 @@ footer {
 }
 
 
+/* Keyboard Accessibility Styles */
 
+.gallery img:focus-visible {
+    outline: 3px solid #336699;
+    outline-offset: 4px;
+}
