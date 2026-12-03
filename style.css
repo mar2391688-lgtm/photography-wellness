@@ -1,10 +1,11 @@
+
 @charset "utf-8";
 
 /*
     CIS133 Final Project
     Appreciating Everyday Surroundings
     Author: Marco Martinez
-    Date: 12/01/2026
+    Date: 12/03/2026
     Filename: style.css
 */
 
@@ -59,6 +60,14 @@ nav a:hover {
 nav a:focus-visible {
     outline: 2px solid white;
     outline-offset: 5px;
+}
+
+/* Main Content Styles */
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
 }
 
 /* Photograph Styles */
@@ -155,7 +164,6 @@ footer {
     height: auto;
     object-fit: contain;
 }
-
 
 /* Keyboard Accessibility Styles */
 
