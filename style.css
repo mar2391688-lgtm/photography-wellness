@@ -28,9 +28,16 @@ header {
 
 /* Navigation Styles */
 
+nav {
+    background-color: #111111;
+    padding: 15px;
+    border-radius: 4px;
+}
+
 nav ul {
     list-style: none;
     padding: 0;
+    margin: 0;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -39,20 +46,19 @@ nav ul {
 
 nav a {
     text-decoration: none;
-    color: #333333;
+    color: white;
+    font-weight: bold;
+    transition: color 0.3s ease;
 }
 
 nav a:hover {
-    color: #666666;
+    color: #cccccc;
     text-decoration: underline;
 }
 
-/* Main Content Styles */
-
-main {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
+nav a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
 }
 
 /* Photograph Styles */
