@@ -1,43 +1,54 @@
-
 # Appreciating Everyday Surroundings
 
 ## Project Overview
 
 This website is my CIS133 final project. It focuses on my personal interest in photography and how it connects to mental, physical, and emotional wellness.
 
-## Purpose
+## Purpose — Why I Chose Photography
 
-The purpose of this website is to share my photography, appreciate everyday surroundings, and explore how outdoor activities such as walking, hiking, and biking can help relieve stress.
+I chose photography because it gives me a sense of freedom, relaxation, and an escape from everyday stress.
 
-Photography allows me to escape from everyday stress, preserve meaningful moments, and appreciate the beauty of my surroundings.
+I enjoy capturing sunsets, exploring historical buildings, hiking, and appreciating everyday surroundings.
 
-## Live Website
+Photography allows me to preserve meaningful memories, express different emotions, and reflect on my personal growth.
 
-[Visit Appreciating Everyday Surroundings](https://mar2391688-lgtm.github.io/photography-wellness/)
+## Project Links
+
+- [GitHub Repository](https://github.com/mar2391688-lgtm/photography-wellness)
+- [Live Website](https://mar2391688-lgtm.github.io/photography-wellness/)
+
+## Final Project Presentation
+
+My final project presentation demonstrates my website, personal interest in photography, interactive gallery, and the web development skills I learned throughout CIS133.
+
+[Watch My Final Project Presentation](https://www.youtube.com/watch?v=apN2RpPHLjs)
+
+[![Final Project Video](https://img.youtube.com/vi/apN2RpPHLjs/0.jpg)](https://www.youtube.com/watch?v=apN2RpPHLjs)
 
 ## Website Pages
 
 - **Home:** Introduction to my website and personal interest in photography.
-- **Gallery:** A collection of my personal photographs featuring landscapes, sunsets, architecture, and nature.
-- **Photography & Wellness:** Exploring the connection between photography, outdoor activities, and mental, physical, and emotional wellness.
+- **Gallery:** A collection of my original photographs.
+- **Photography & Wellness:** Exploring the connection between photography, outdoor activities, and wellness.
 - **My Story:** My personal photography journey, memories, and personal growth.
 
 ## Design
 
-The website features a light, minimalist appearance with a simple navigation menu and an emphasis on photography.
+The website features a light, minimalist appearance with a black navigation menu and white navigation text.
 
-The design focuses on readability, simplicity, accessibility, and appreciating the visual atmosphere of each photograph.
+The design emphasizes photography, readability, simplicity, and accessibility.
 
 ## Website Features
 
 - Four interconnected web pages
+- Consistent navigation menu
 - Responsive desktop and mobile layouts
 - CSS Grid photography gallery
 - Interactive JavaScript lightbox
 - Photograph enlargement
-- Keyboard navigation
+- Keyboard accessibility
 - Visible keyboard focus indicators
-- Alternative text for photographs
+- Descriptive alternative text
 - CSS hover transitions
 - External wellness resources
 
@@ -48,6 +59,7 @@ The design focuses on readability, simplicity, accessibility, and appreciating t
 - JavaScript
 - GitHub
 - GitHub Pages
+- OBS Studio
 
 ## Project File Structure
 
@@ -74,18 +86,18 @@ All photographs displayed in the gallery are my original photographs, captured w
 
 Throughout this project, I applied concepts learned in CIS133, including:
 
-- Semantic HTML structure
-- CSS styling and page layouts
+- Semantic HTML
+- CSS styling and layouts
 - Responsive web design
 - CSS Grid and Flexbox
 - JavaScript functions and event listeners
 - Website accessibility
-- Website testing and debugging
+- Troubleshooting and debugging
 - Website publishing using GitHub Pages
 
 ## Project Status
 
-Website development and functionality testing are complete. Final assignment review is in progress.
+Website development and functionality testing are complete.
 
 ## Author
 
